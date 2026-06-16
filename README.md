@@ -1,29 +1,49 @@
 # Tsumugi
 
-Tsumugi は、日本発の SNS・メッセージングアプリとして、家族、友人、仕事仲間、地域コミュニティが安心して日常的につながるためのコミュニケーション基盤を目指すプロジェクトです。
+[日本語版](README.ja.md)
 
-## 初期開発スコープ
+## Overview
 
-MVP では、次の機能を中心に設計します。
+Product planning repository for a Japan-first social and messaging application.
 
-- ユーザー登録・ログイン
-- プロフィール管理
-- 友だち追加
-- 1 対 1 チャット
-- グループチャット
-- 通知
-- 将来的なプライバシー保護、国内運用、拡張に耐える基盤
+## Status
 
-## 設計ドキュメント
+Private planning documents and MVP design.
 
-- [プロダクト要件](docs/product-requirements.md)
-- [MVP 機能仕様](docs/mvp-spec.md)
-- [技術アーキテクチャ](docs/architecture.md)
-- [データモデル](docs/data-model.md)
-- [API 設計](docs/api-design.md)
-- [プライバシー・セキュリティ方針](docs/privacy-security.md)
-- [開発ロードマップ](docs/roadmap.md)
+## Features / Scope
 
-## 基本方針
+- Keep the default branch stable and reviewable.
+- Prefer small pull requests with clear test evidence.
+- Keep product, release, and governance decisions documented in the repository.
 
-Tsumugi は、便利さだけでなく「誰が、どこで、どのようにデータを扱うのか」を利用者に説明できることを重視します。初期段階から国内運用、最小権限、監査性、段階的な暗号化強化を前提に設計します。
+## Quickstart
+
+Review the planning documents in `docs/` and keep decisions linked from this README.
+
+## Development
+
+Use feature branches for changes and keep generated caches, local editor state, and secrets out of Git.
+
+## Test / CI
+
+Run markdown/documentation checks and validate links before publishing.
+
+## Release / Deployment
+
+Document release steps in this repository before treating a build or page as shipped. Public web repositories should confirm the deployment status after every merge to `main`.
+
+## Security / Privacy
+
+Do not commit credentials, personal data, local machine paths, generated databases, or App Store / deployment secrets. See [SECURITY.md](SECURITY.md).
+
+## Governance
+
+Repository operation follows [CONTRIBUTING.md](CONTRIBUTING.md), the pull request template, and staged `protect-main` rules where available. Private repositories document the same policy even when GitHub plan constraints prevent rulesets.
+
+## Support
+
+Open a GitHub issue for tracked work, or use the support contact documented by the product when available.
+
+## License
+
+Not declared yet.
