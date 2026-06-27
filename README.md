@@ -1,7 +1,5 @@
 # Tsumugi
 
-[日本語版](README.ja.md)
-
 ## Overview
 
 Product planning repository for a Japan-first social and messaging application.
