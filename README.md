@@ -6,6 +6,10 @@
 
 Product planning repository for a Japan-first social and messaging application.
 
+## Why this project is useful
+
+Tsumugi centralizes planning notes, product direction, and implementation context so decisions remain easy to review and share with collaborators.
+
 ## Status
 
 Private planning documents and MVP design.
@@ -40,9 +44,15 @@ Do not commit credentials, personal data, local machine paths, generated databas
 
 Repository operation follows [CONTRIBUTING.md](CONTRIBUTING.md), the pull request template, and staged `protect-main` rules where available. Private repositories document the same policy even when GitHub plan constraints prevent rulesets.
 
-## Support
+## Where to get help
 
-Open a GitHub issue for tracked work, or use the support contact documented by the product when available.
+- Review [CONTRIBUTING.md](CONTRIBUTING.md) for repository workflow expectations.
+- Open a GitHub issue for tracked work, or use the support contact documented by the product when available.
+- See [SECURITY.md](SECURITY.md) for security reporting guidance.
+
+## Maintainers and contributing
+
+This repository is maintained by the project maintainers. Contributions are welcome through documentation updates and thoughtful planning changes. See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
 
 ## License
 
