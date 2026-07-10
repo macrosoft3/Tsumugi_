@@ -1,6 +1,6 @@
 import Foundation
 
-struct UserProfile: Identifiable, Hashable {
+nonisolated struct UserProfile: Identifiable, Hashable, Codable {
     let id: String
     var displayName: String
     var tsumugiID: String
@@ -8,7 +8,7 @@ struct UserProfile: Identifiable, Hashable {
     var visibility: ProfileVisibility
 }
 
-enum ProfileVisibility: String, CaseIterable, Identifiable {
+nonisolated enum ProfileVisibility: String, CaseIterable, Identifiable, Codable {
     case everyone
     case friendsOnly
     case privateProfile
@@ -27,11 +27,12 @@ enum ProfileVisibility: String, CaseIterable, Identifiable {
     }
 }
 
-struct Friend: Identifiable, Hashable {
-    enum Status: String {
+nonisolated struct Friend: Identifiable, Hashable, Codable {
+    enum Status: String, Codable {
         case connected
         case pending
         case requested
+        case blocked
     }
 
     let id: String
@@ -41,8 +42,8 @@ struct Friend: Identifiable, Hashable {
     var note: String
 }
 
-struct Conversation: Identifiable, Hashable {
-    enum Kind {
+nonisolated struct Conversation: Identifiable, Hashable, Codable {
+    enum Kind: String, Codable {
         case direct
         case group
     }
@@ -56,8 +57,8 @@ struct Conversation: Identifiable, Hashable {
     var messages: [Message]
 }
 
-struct Message: Identifiable, Hashable {
-    enum Sender: Hashable {
+nonisolated struct Message: Identifiable, Hashable, Codable {
+    enum Sender: Hashable, Codable {
         case me
         case other(String)
     }
@@ -67,4 +68,79 @@ struct Message: Identifiable, Hashable {
     var body: String
     var sentAt: Date
     var isRead: Bool
+
+    var isMine: Bool {
+        if case .me = sender { true } else { false }
+    }
+}
+
+nonisolated struct OpenPost: Identifiable, Hashable, Codable {
+    let id: String
+    var authorID: String
+    var authorName: String
+    var authorTsumugiID: String
+    var body: String
+    var createdAt: Date
+    var isReported: Bool
+    var isHidden: Bool
+}
+
+nonisolated struct NotificationSettings: Hashable, Codable {
+    var messagesEnabled: Bool
+    var friendRequestsEnabled: Bool
+    var groupInvitesEnabled: Bool
+    var showMessagePreview: Bool
+}
+
+nonisolated struct SafetyReport: Identifiable, Hashable, Codable {
+    enum Target: Hashable, Codable {
+        case friend(Friend.ID, name: String)
+        case conversation(Conversation.ID, title: String)
+        case message(Message.ID, conversationID: Conversation.ID, preview: String)
+        case publicPost(OpenPost.ID, authorName: String, preview: String)
+
+        var label: String {
+            switch self {
+            case .friend(_, let name):
+                "友だち: \(name)"
+            case .conversation(_, let title):
+                "会話: \(title)"
+            case .message(_, _, let preview):
+                "メッセージ: \(preview)"
+            case .publicPost(_, let authorName, let preview):
+                "公開投稿: \(authorName) / \(preview)"
+            }
+        }
+    }
+
+    enum Reason: String, CaseIterable, Identifiable, Codable {
+        case spam
+        case harassment
+        case impersonation
+        case illegalOrUnsafe
+        case other
+
+        var id: String { rawValue }
+
+        var label: String {
+            switch self {
+            case .spam:
+                "迷惑行為"
+            case .harassment:
+                "嫌がらせ"
+            case .impersonation:
+                "なりすまし"
+            case .illegalOrUnsafe:
+                "違法・危険な内容"
+            case .other:
+                "その他"
+            }
+        }
+    }
+
+    let id: String
+    var target: Target
+    var reason: Reason
+    var detail: String
+    var createdAt: Date
 }

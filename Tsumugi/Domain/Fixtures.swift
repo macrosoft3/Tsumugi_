@@ -1,6 +1,6 @@
 import Foundation
 
-enum TsumugiFixtures {
+nonisolated enum TsumugiFixtures {
     static let profile = UserProfile(
         id: "me",
         displayName: "Masuda",
@@ -32,14 +32,14 @@ enum TsumugiFixtures {
         ),
         Conversation(
             id: "project",
-            title: "Tsumugi MVP",
+            title: "Tsumugi準備室",
             kind: .group,
             unreadCount: 0,
             isMuted: true,
             members: ["Masuda", "田中 翔", "高橋 直"],
             messages: [
                 Message(id: "m4", sender: .other("田中 翔"), body: "プロフィールと友だち申請の動線を先に固めたいです。", sentAt: .now.addingTimeInterval(-7200), isRead: true),
-                Message(id: "m5", sender: .me, body: "MVPはテキスト中心で進めます。通知はON/OFFまで入れます。", sentAt: .now.addingTimeInterval(-6800), isRead: true)
+                Message(id: "m5", sender: .me, body: "まずはテキスト中心で、通知も控えめに整えます。", sentAt: .now.addingTimeInterval(-6800), isRead: true)
             ]
         ),
         Conversation(
@@ -54,4 +54,36 @@ enum TsumugiFixtures {
             ]
         )
     ]
+
+    static let openPosts: [OpenPost] = [
+        OpenPost(
+            id: "open-1",
+            authorID: "f2",
+            authorName: "田中 翔",
+            authorTsumugiID: "sho_tanaka",
+            body: "公開の場では短く、落ち着いた近況だけを共有します。",
+            createdAt: .now.addingTimeInterval(-2400),
+            isReported: false,
+            isHidden: false
+        ),
+        OpenPost(
+            id: "open-2",
+            authorID: "me",
+            authorName: "Masuda",
+            authorTsumugiID: "masuda",
+            body: "Tsumugiの公開投稿は、親しい会話を邪魔しない控えめな発見面として育てます。",
+            createdAt: .now.addingTimeInterval(-7200),
+            isReported: false,
+            isHidden: false
+        )
+    ]
+
+    static let notificationSettings = NotificationSettings(
+        messagesEnabled: true,
+        friendRequestsEnabled: true,
+        groupInvitesEnabled: true,
+        showMessagePreview: false
+    )
+
+    static let safetyReports: [SafetyReport] = []
 }

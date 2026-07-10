@@ -1,14 +1,21 @@
 import SwiftUI
 
 struct ChatListView: View {
+    private enum ChatSheet: Identifiable {
+        case newConversation
+
+        var id: String { "new-conversation" }
+    }
+
     @Environment(AppRouter.self) private var router
-    private let conversations = TsumugiFixtures.conversations
+    @Environment(TsumugiSession.self) private var session
+    @State private var presentedSheet: ChatSheet?
 
     var body: some View {
         List {
             Section {
-                ForEach(conversations) { conversation in
-                    NavigationLink(value: conversation) {
+                ForEach(session.conversations) { conversation in
+                    NavigationLink(value: conversation.id) {
                         ConversationRow(conversation: conversation)
                     }
                     .accessibilityIdentifier("conversation-\(conversation.id)")
@@ -16,28 +23,37 @@ struct ChatListView: View {
             } header: {
                 Text("会話")
             } footer: {
-                Text("MVPではテキストメッセージ、既読、ミュート、削除状態を優先します。")
+                Text("テキストメッセージ、既読、ミュート、削除状態を静かに確認できます。")
             }
         }
         .navigationTitle("チャット")
-        .navigationDestination(for: Conversation.self) { conversation in
-            ConversationDetailView(conversation: conversation)
+        .navigationDestination(for: Conversation.ID.self) { conversationID in
+            ConversationDetailView(conversationID: conversationID)
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    presentedSheet = .newConversation
                 } label: {
                     Image(systemName: "square.and.pencil")
                 }
                 .accessibilityLabel("新規メッセージ")
             }
         }
+        .sheet(item: $presentedSheet) { sheet in
+            switch sheet {
+            case .newConversation:
+                ConversationComposerView()
+                    .environment(router)
+                    .environment(session)
+            }
+        }
         .onAppear {
             guard let focusedID = router.focusedConversationID,
-                  conversations.contains(where: { $0.id == focusedID }) else {
+                  session.conversations.contains(where: { $0.id == focusedID }) else {
                 return
             }
-            router.focusedConversationID = nil
+            router.openConversation(focusedID)
         }
     }
 }
@@ -85,5 +101,6 @@ private struct ConversationRow: View {
     NavigationStack {
         ChatListView()
             .environment(AppRouter())
+            .environment(TsumugiSession.signedInDemo())
     }
 }

@@ -2,6 +2,7 @@ import AppIntents
 import Foundation
 
 enum TsumugiTabIntentValue: String, AppEnum {
+    case home
     case chats
     case friends
     case profile
@@ -9,6 +10,7 @@ enum TsumugiTabIntentValue: String, AppEnum {
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Tsumugiのタブ")
 
     static var caseDisplayRepresentations: [TsumugiTabIntentValue: DisplayRepresentation] = [
+        .home: "ホーム",
         .chats: "チャット",
         .friends: "友だち",
         .profile: "プロフィール"
@@ -28,7 +30,7 @@ struct OpenTsumugiTabIntent: AppIntent {
     var tab: TsumugiTabIntentValue
 
     init() {
-        tab = .chats
+        tab = .home
     }
 
     init(tab: TsumugiTabIntentValue) {
@@ -42,6 +44,16 @@ struct OpenTsumugiTabIntent: AppIntent {
 
 struct TsumugiShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: OpenTsumugiTabIntent(tab: .home),
+            phrases: [
+                "\(.applicationName)を開く",
+                "\(.applicationName)でホームを開く"
+            ],
+            shortTitle: "ホーム",
+            systemImageName: "house"
+        )
+
         AppShortcut(
             intent: OpenTsumugiTabIntent(tab: .chats),
             phrases: [
@@ -60,6 +72,16 @@ struct TsumugiShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "友だち",
             systemImageName: "person.2"
+        )
+
+        AppShortcut(
+            intent: OpenTsumugiTabIntent(tab: .profile),
+            phrases: [
+                "\(.applicationName)でプロフィールを開く",
+                "\(.applicationName)のプロフィールを表示"
+            ],
+            shortTitle: "プロフィール",
+            systemImageName: "person.crop.circle"
         )
     }
 }

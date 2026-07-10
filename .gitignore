@@ -1,4 +1,19 @@
 .build/
 DerivedData/
+build/
 *.xcuserstate
 xcuserdata/
+
+# Icon source files are managed outside this repository.
+*.icon/
+* Exports/
+Design/IconReferences/
+Design/IconComposer/
+Design/IconConcepts/
+
+# Backend runtime and local secrets.
+Backend/node_modules/
+Backend/dist/
+Backend/.env
+*.p8
+*.pem

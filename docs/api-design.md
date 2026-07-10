@@ -40,7 +40,7 @@
 | GET | `/v1/me` | 自分のアカウント取得 |
 | PATCH | `/v1/me/profile` | プロフィール更新 |
 | GET | `/v1/users/{tsumugiId}` | 公開プロフィール取得 |
-| DELETE | `/v1/me` | アカウント削除 |
+| DELETE | `/v1/account` | アカウント削除・識別情報の匿名化 |
 
 ## Friendship
 
@@ -91,9 +91,14 @@
 
 ### 接続
 
-```text
-wss://api.example.jp/v1/realtime?token={accessToken}
+```http
+GET /v1/realtime HTTP/1.1
+Host: api.example.jp
+Upgrade: websocket
+Authorization: Bearer {accessToken}
 ```
+
+認証トークンはアクセスログや履歴へ残り得るURL・クエリ文字列には含めない。
 
 ### クライアントからのイベント
 
